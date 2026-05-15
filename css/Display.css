@@ -1,0 +1,630 @@
+/*Gỉa lập khung hình điện thoại*/
+.phone {
+    width: 300px;
+    height: 600px;
+    border: 2px solid black;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: flex;
+   
+    position: relative;
+    background: linear-gradient(180deg, #3E2D8F 0%, #9D52AC 100%);
+    justify-content: center;
+    align-items: center;
+
+    /*Hiệu ứng gradient chuyển động*/
+    animation: gradientMove 8s ease infinite;
+    background-size: 100% 200%;
+
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.body {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    color: white;
+    background-color: transparent;
+    
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    box-sizing: border-box;
+}
+
+.icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icons img{
+    width: 200px;
+    height: 200px;
+    animation: breathing 3s ease-in-out infinite;
+}
+
+.house {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.house img {
+    width: 275px;
+    height: 150px;
+}
+
+@keyframes breathing {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.title {
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    justify-content: center;
+    margin: 0px auto;
+    font-size: 18px;
+}
+
+highlight {
+    color: #FFD700;
+}
+
+.weather-icon {
+    justify-items: center;
+    align-items: center;
+    animation: breathing 4s ease-in-out infinite;
+}
+
+.weather-icon img {
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.temperature {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    color: white;
+    margin: 0 auto;
+    display: flex;
+}
+
+.description {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: white;
+    margin: 0 auto;
+    display: flex;
+
+    flex-direction: column;
+    text-align: center;
+}
+
+.location-icon {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    margin: 5px auto;
+}
+
+.location-icon img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.location-name {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    color: white;
+    margin: 0 auto;
+    display: flex;
+}
+.temp-range {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.temp-max, .temp-min {
+    font-size: 12px;
+    font-weight: 400;
+    color: white;
+   
+}
+
+.forecast-panel {
+    
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    
+    height: 150px;
+    
+    /* Đổi từ block sang flex để các item bên trong (giờ, icon) dàn hàng ngang */
+    display: flex;
+    flex-direction: column; 
+
+   
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    padding: 15px;
+    
+    /* Đảm bảo padding không làm phình to panel ra ngoài khung điện thoại */
+    box-sizing: border-box; 
+}
+
+.forecast-items {
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    display: flex;
+
+    flex-direction: row;
+
+    gap: 25px;
+}
+
+.forecast-time {
+    font-size: 13px;
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.forecast-temp {
+    font-size: 13px;
+    color: white;
+    display: flex;
+    justify-content: center;
+
+}
+
+.forecast-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: flex;
+    margin: 0 auto;
+
+    align-items: center;
+
+}
+
+.forecast-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+
+    gap: 100px;
+    flex-direction: row;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.forecast-subtitle {
+    font-size: 14px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+
+}
+
+.forecast-date {
+    font-size: 12px;
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.back-btn {
+    margin-left: 10px ;
+    margin-top: 10px;
+    display: flex;
+    cursor: pointer;
+}
+
+.input-container {
+    display: flex;
+    
+    margin-bottom: 20px;
+    align-items: center;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+.input-field{
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    padding: 0 15px 0 30px; /*Thê padding left để tạo khoảng trống cho icon*/
+    font-size: 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-icon {
+    margin-left: 10px;      /* Đẩy icon vào trong input, trùng với khoảng trống đã tạo ở padding left*/
+    position: absolute;    /* Khoảng cách từ mép trái vào */
+    width: 18px;     /* Kích thước icon */
+    height: 18px;
+    object-fit: contain;
+    opacity: 0.7;    /* Làm mờ nhẹ cho sang */
+
+    display: flex;
+}
+
+.map-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+.forecast-days-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+
+}
+
+.forecast-days-item {
+    width: 60px;
+    
+    height: 90px;
+    
+    /* Đổi từ block sang flex để các item bên trong (giờ, icon) dàn hàng ngang */
+    display: flex;
+
+   
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    padding: 0px auto;
+    
+    /* Đảm bảo padding không làm phình to panel ra ngoài khung điện thoại */
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+   
+}
+.forecast-days-temp {
+    font-size: 10px;
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.forecast-days-subtitle {
+    font-size: 14px;
+    color: white;
+    display: flex;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+/*Nút navi forecast- item*/
+.nav-left,
+.nav-right{
+    width: 7px;
+    height: 14px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.95;
+}
+
+.nav-left{ left: 6px; }
+.nav-right{ right: 6px; }
+
+.forecast-section {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    
+}
+
+.scroll-wrapper {
+    overflow: hidden;
+    scroll-behavior: smooth;
+    width: 90%;
+}
+
+.humidity-panel {
+    width: 130px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 10px;
+
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-sizing: border-box;
+    padding: 10px 20px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+
+
+}
+
+.humidity-title {
+    font-size: 16px;
+    color:white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: bold;
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 5px;
+}
+
+.humidity-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    margin-right: 5px;
+}
+
+.humidity-value {
+    font-size: 16px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.sunrise-panel {
+    width: 130px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 10px;
+
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-sizing: border-box;
+    padding: 10px 20px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+
+}
+
+.sunrise-title {
+    font-size: 16px;
+    color:white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: bold;
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 5px;
+}
+
+.sunrise-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-right: 5px;
+}
+
+.sunrise-value {
+    font-size: 16px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.display-panel {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;    
+    align-items: center;
+    gap: 10px;
+}
+
+.UV-panel {
+    width: 270px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-sizing: border-box;
+    padding: 10px 20px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.UV-title {
+    font-size: 17px;
+    color:white;
+    display: flex;
+    
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: bold;
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 5px;
+}
+
+.UV-value {
+    font-size: 17px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.UV-status {
+    font-size: 18px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin-top: 5px;
+}
+
+.UV-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-right: 5px;
+}
+
+.UV-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sunset-title {
+    font-size: 10px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 400;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin-top: 5px;
+    opacity: 0.8;
+
+}
+.pressure-title {
+    font-size: 9px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 400;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin-top: 5px;
+    opacity: 0.8;
+
+}
+
+.uv-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, #3EA723, #F9E814, #F18B00, #E53210, #B567A4);
+    border-radius: 5px;
+    margin-top: 10px;
+    position: relative;
+}
+
+.uv-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    border-radius: 50%;
+    position: absolute;
+    top: -3px; /* Đẩy indicator lên trên thanh UV */
+
+    border: 2px solid white; /* Viền trắng cho indicator để nổi bật hơn */
+}
+
+.uv-desc {
+    font-size: 11px;
+    opacity: 0.8;
+}

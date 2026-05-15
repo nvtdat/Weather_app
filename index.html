@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title> Weather App </title>
+        <!--Liên kết CSS-->
+        <link rel = "stylesheet" href = "css/Screen.css">
+        <link rel = "stylesheet" href = "css/Display.css">
+
+        <!--Liên kết assets-->
+        <link rel = "icon" type = "image/x-icon" href = "assets/favicon.ico">
+        <!--Liên kết JavaScript-->
+        <script src = "js/WeatherInfo.js"></script>
+        <script src = "js/WeatherForecast.js"></script>
+
+        <!--Link to Google Fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+    </head>
+    <body class = "body"> 
+        <div class = "phone">
+            <!-- Màn hình chính của App-->
+            <div id = "app" class = "screen active">
+                <div class = "icons">
+                    <img src = "assets/weather.png" alt = "Weather Icon">
+                </div>
+                <h1 class = "title"> Weather <br>
+                    <highlight>ForeCasts</highlight> </h1>
+                <!-- Chuyển đổi màn hình -->
+                <button id = "getStarted" class = "btn"> Get Started </button>
+                <a href = "https://www.linkedin.com/in/%C4%91%E1%BA%A1t-nguy%E1%BB%85n-v%C4%83n-ti%E1%BA%BFn-8747b33b7/" target = "_blank">
+                    <button id = "contactBtn" class = "btn"> Contact
+                        <img src = "assets/lkn.png" alt = "LinkedIn Icon" class = "linkedin-icon">
+                    </button>
+                </a>
+                <h3 class = "authors"> 
+                    Made by Dante <br>
+                    from HCMUS 
+                    
+                </h3>
+            </div>
+
+            <!-- Màn hình thông tin thời tiết-->
+            <div id = "weatherInfo" class = "screen">
+                <div id = "backBtn" class="back-btn"> 
+                    <img src = "assets/back.png" alt = "Back Icon">
+                </div>
+                <h2 class = "subtitle"> Today <highlight>Weather</highlight> </h2>
+                <!--Hiển thị icon thời tiết tương ứng-->
+                <div id = "weather-icon" class = "weather-icon">
+                    <!-- Icon thời tiết sẽ được thêm vào đây bởi JavaScript -->
+                </div>
+                <!-- Hiển thị thông tin thời tiết ở đây -->
+                <div id = "weather-container">
+                    <!-- Thông tin thời tiết sẽ được thêm vào đây bởi JavaScript -->
+                </div>
+                <div class = "temperature" id = "temperature">
+                    <!-- Nhiệt độ sẽ được thêm vào đây bởi JavaScript -->
+                </div>
+                <div class = "description" id = "description">
+                    <!-- Mô tả thời tiết sẽ được thêm vào đây bởi JavaScript -->
+                </div>
+                <div class = "house">
+                    <img src = "assets/house.png" alt = "Home Icon">
+                </div>
+                
+
+                <!-- Phần panel hiển forecast thời tiết-->
+                
+                <div id = "forecast-container" class = "forecast-panel">
+                    <!-- Dự báo thời tiết sẽ được thêm vào đây bởi JavaScript -->
+                    
+                </div>
+            
+
+                <!--Dùng icon đổi địa điểm-->
+                <div class = "location-icon" id = "changeLocationBtn">
+                    <img src = "assets/location.png" alt = "Change Location Icon">
+                </div>
+                
+            </div> 
+
+            <!-- Màn hình nhập địa điểm-->
+            <div id = "locationInput" class = "screen">
+                <div id = "returnBtn" class="back-btn"> 
+                    <img src = "assets/back.png" alt = "Back Icon">
+                </div>
+                <!-- Input để người dùng nhập tên thành phố -->
+                <div class = "input-container">
+                    <img src = "assets/Search.png" alt = "Search Icon" class = "search-icon">
+                    <input type = "text" id = "location" placeholder = "City Name" class = "input-field">
+                    <button id = "submitBtn" class = "map-btn">
+                        <img src = "assets/Map.png" alt = "Submit Icon" class = "map-icon">
+                    </button>
+                </div>
+                <div class = "forecast-5day" id = "forecast-5day-container">
+                    <!-- Dự báo thời tiết 5 ngày sẽ được thêm vào đây bởi JavaScript -->
+                </div>
+                <div id="uv-container">
+                    <!-- Chỉ số UV sẽ được thêm vào đây bởi JavaScript -->
+                </div>
+                <div class = "display-panel">
+                    <div id = "humidity-container">
+                        <!-- Thông tin độ ẩm sẽ được thêm vào đây bởi JavaScript -->
+                    </div>
+                    <div id = "sunrise-container">
+                        <!-- Thông tin thời gian mặt trời mọc sẽ được thêm vào đây bởi JavaScript -->       
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!--Xử lý chuyển đổi màn hình-->
+        <script>
+            const getStartedBtn = document.getElementById("getStarted");
+            const backBtn = document.getElementById("backBtn");
+            const submitBtn = document.getElementById("submitBtn");
+            const returnBtn = document.getElementById("returnBtn");
+            const changeLocationBtn = document.getElementById("changeLocationBtn");
+            if(getStartedBtn){
+                getStartedBtn.addEventListener("click", async () => {
+                    document.getElementById("app").classList.remove("active");
+                    document.getElementById("weatherInfo").classList.add("active");
+
+                    try {
+                        const weatherData = await getWeather("Ho Chi Minh City");
+                        displayWeather(weatherData);
+                        //Hiển thị icon thời tiết tương ứng nếu có dữ liệu hợp lệ
+                        await displayForecast(weatherData);
+
+                    }
+                    // Hiển thị thông tin thời tiết
+                    catch (error){
+                        console.error("Error fetching weather data:", error);
+                        const weatherContainer = document.getElementById("weather-container");
+                        weatherContainer.innerHTML = "<p> Unable to fetch weather data. Please try again later. </p>";
+                        throw error;
+                    }
+                })
+            }
+
+            if(backBtn){
+                backBtn.addEventListener("click", () => {
+                    document.getElementById("weatherInfo").classList.remove("active");
+                    document.getElementById("app").classList.add("active");
+                })
+            }
+            //Nút submit để lấy dữ liệu thời tiết dựa trên địa điểm người dùng nhập vào
+            if(submitBtn){
+                submitBtn.addEventListener("click", async () => {
+
+                    const location = document.getElementById("location").value;
+                    if(location){
+                        //document.getElementById("locationInput").classList.remove("active");
+                        //document.getElementById("weatherInfo").classList.add("active");
+                        try {
+                            const weatherData = await getWeather(location);
+                            await display5DayForecast(weatherData);
+    
+                        }
+                        //Xử lý lỗi khi không thể lấy dữ liệu thời tiết (ví dụ: tên thành phố không hợp lệ, lỗi mạng, v.v.)
+                        catch (error){
+                            console.error("Error fetching weather data:", error);
+                            const weatherContainer = document.getElementById("weather-container");
+                            weatherContainer.innerHTML = "<p> Unable to fetch weather data. Please try again later. </p>";
+                        }
+                    }
+                })
+            }
+
+            if(changeLocationBtn){
+                changeLocationBtn.addEventListener("click", async () => {
+                    document.getElementById("weatherInfo").classList.remove("active");
+                    document.getElementById("locationInput").classList.add("active");
+                })
+            }
+
+            if(returnBtn) {
+                returnBtn.addEventListener("click", async () => {
+                    document.getElementById("locationInput").classList.remove("active");
+                    document.getElementById("weatherInfo").classList.add("active");
+                })
+            }
+        </script>
+
+    </body>
+</html>
