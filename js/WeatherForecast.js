@@ -176,7 +176,7 @@ async function display5DayForecast(weatherData) {
     sunriseContainer.innerHTML = `
         <div class = "sunrise-panel">
             <h3 class="sunrise-title">
-                <img src="assets/star.png" alt="Sunrise Icon" class="sunrise-icon">
+                <img src="assets/Star.png" alt="Sunrise Icon" class="sunrise-icon">
                 Sunrise
             </h3>
             <p class="sunrise-value">${new Date(weatherData.sys.sunrise * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
